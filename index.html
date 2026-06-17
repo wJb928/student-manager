@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>学生信息管理系统</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="jquery-3.7.1.min.js"></script>
+<style>
+
+body{
+    font-family: Microsoft YaHei;
+}
+
+h2{
+    text-align:center;
+}
+
+table{
+    width:800px;
+    margin:auto;
+    border-collapse:collapse;
+}
+
+table,th,td{
+    border:1px solid black;
+}
+
+th,td{
+    text-align:center;
+    padding:8px;
+}
+
+.form{
+    width:800px;
+    margin:20px auto;
+}
+
+input,select{
+    width:200px;
+    height:30px;
+    margin:5px;
+}
+
+button{
+    padding:5px 10px;
+}
+
+.info{
+    text-align:center;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2>学生信息管理系统</h2>
+
+<div style="width:800px;margin:auto;">
+
+<button id="deleteFirst">删除首行</button>
+<button id="deleteLast">删除末行</button>
+<button id="deleteSelected">删除多个</button>
+
+</div>
+
+<br>
+
+<table id="studentTable">
+
+<thead>
+
+<tr>
+<th><input type="checkbox" id="checkAll"></th>
+<th>学号</th>
+<th>姓名</th>
+<th>性别</th>
+<th>年龄</th>
+<th>专业</th>
+<th>操作</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>
+<input type="checkbox" class="checkItem">
+</td>
+
+<td>CZ04152301209</td>
+<td>吴健邦</td>
+<td>男</td>
+<td>20</td>
+<td>计算机科学与技术</td>
+
+<td>
+<button class="deleteBtn">删除</button>
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+<div class="form">
+
+<h3>添加学生信息</h3>
+
+学号：
+<input type="text" id="sid">
+<br>
+
+姓名：
+<input type="text" id="sname">
+<br>
+
+性别：
+<select id="sex">
+<option>男</option>
+<option>女</option>
+</select>
+<br>
+
+年龄：
+<input type="number" id="age">
+<br>
+
+专业：
+<input type="text" id="major">
+<br>
+
+<button id="addBtn">添加学生</button>
+
+</div>
+
+<div class="info">
+
+学号：CZ04152301209　
+姓名：吴健邦　
+专业：计算机科学与技术
+
+</div>
+
+<script>
+
+//添加学生
+$("#addBtn").click(function(){
+
+    var sid=$("#sid").val();
+    var sname=$("#sname").val();
+    var sex=$("#sex").val();
+    var age=$("#age").val();
+    var major=$("#major").val();
+
+    if(sid==""||sname==""||age==""||major==""){
+        alert("请填写完整信息");
+        return;
+    }
+
+    var str="<tr>"
+        +"<td><input type='checkbox' class='checkItem'></td>"
+        +"<td>"+sid+"</td>"
+        +"<td>"+sname+"</td>"
+        +"<td>"+sex+"</td>"
+        +"<td>"+age+"</td>"
+        +"<td>"+major+"</td>"
+        +"<td><button class='deleteBtn'>删除</button></td>"
+        +"</tr>";
+
+    $("#studentTable tbody").append(str);
+
+});
+
+//删除单个
+$(document).on("click",".deleteBtn",function(){
+
+    $(this).parent().parent().remove();
+
+});
+
+//删除首行
+$("#deleteFirst").click(function(){
+
+    $("#studentTable tbody tr:first").remove();
+
+});
+
+//删除末行
+$("#deleteLast").click(function(){
+
+    $("#studentTable tbody tr:last").remove();
+
+});
+
+//全选
+$("#checkAll").click(function(){
+
+    $(".checkItem").prop(
+        "checked",
+        $(this).prop("checked")
+    );
+
+});
+
+//删除多个
+$("#deleteSelected").click(function(){
+
+    $(".checkItem:checked").each(function(){
+
+        $(this).parent().parent().remove();
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
